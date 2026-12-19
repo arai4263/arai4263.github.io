@@ -132,7 +132,7 @@ const ACTIVITIES_DATA = [
   {
     id: "dormfes2026",
     theme: "teal",
-    image: "images/mirai_draw.png",
+    image: "images/mirai_draw.jpg",
     imageAlt: { ja: "青峰寮祭 抽選会システム", en: "Seihoryo Dormitory Festival Lottery Systems" },
     imageBg: "bg-slate-50 dark:bg-slate-800",
     imageFit: "cover",
