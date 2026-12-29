@@ -59,6 +59,18 @@ const PROFILE_DATA = {
       handle: "@arai_4263",
       url: "https://www.instagram.com/arai_4263/"
     },
+    github: {
+      handle: "@arai4263",
+      url: "https://github.com/arai4263"
+    },
+    linkedin: {
+      handle: { ja: "新井 隆永", en: "Takahisa ARAI" },
+      url: "https://jp.linkedin.com/in/%E9%9A%86%E6%B0%B8-%E6%96%B0%E4%BA%95-41117a451"
+    },
+    line: {
+      handle: { ja: "友だち追加", en: "Add Friend" },
+      url: "https://line.me/ti/p/-QYu5c_f1E"
+    },
     schoolEmail: {
       label: { ja: "学校メール", en: "School Email" },
       address: "r06e02@suzuka.kosen-ac.jp"
