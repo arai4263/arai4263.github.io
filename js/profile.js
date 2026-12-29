@@ -59,6 +59,18 @@ const PROFILE_DATA = {
       handle: "@arai_4263",
       url: "https://www.instagram.com/arai_4263/"
     },
+    github: {
+      handle: "@arai4263",
+      url: "https://github.com/arai4263"
+    },
+    linkedin: {
+      handle: "",
+      url: ""
+    },
+    line: {
+      handle: { ja: "友だち追加", en: "Add Friend" },
+      url: ""
+    },
     schoolEmail: {
       label: { ja: "学校メール", en: "School Email" },
       address: "r06e02@suzuka.kosen-ac.jp"
@@ -87,13 +99,6 @@ const PROFILE_DATA = {
       theme: "purple",
       top: { ja: "Global Student Community", en: "Global Student Community" },
       title: { ja: "とびらぼ 公式サイト", en: "To be. Lab Official Website" }
-    },
-    {
-      url: "https://github.com/arai4263",
-      iconType: "github",
-      theme: "slate",
-      top: { ja: "GitHub (@arai4263)", en: "GitHub (@arai4263)" },
-      title: { ja: "GitHub 公開リポジトリ・制作アプリ", en: "GitHub Repositories & Apps" }
     },
     {
       url: "https://www.instagram.com/otagei_suzuka/",
