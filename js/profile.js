@@ -89,6 +89,13 @@ const PROFILE_DATA = {
       title: { ja: "とびらぼ 公式サイト", en: "To be. Lab Official Website" }
     },
     {
+      url: "https://github.com/arai4263",
+      iconType: "github",
+      theme: "slate",
+      top: { ja: "GitHub (@arai4263)", en: "GitHub (@arai4263)" },
+      title: { ja: "GitHub 公開リポジトリ・制作アプリ", en: "GitHub Repositories & Apps" }
+    },
+    {
       url: "https://www.instagram.com/otagei_suzuka/",
       iconType: "instagram",
       theme: "pink",

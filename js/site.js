@@ -31,6 +31,12 @@ const LINK_THEME = {
     top: "text-pink-600 dark:text-pink-400",
     titleHover: "group-hover:text-pink-600 dark:group-hover:text-pink-400",
     arrowHover: "group-hover:bg-pink-500"
+  },
+  slate: {
+    border: "hover:border-slate-500 dark:hover:border-slate-400",
+    top: "text-slate-600 dark:text-slate-300",
+    titleHover: "group-hover:text-slate-900 dark:group-hover:text-white",
+    arrowHover: "group-hover:bg-slate-800 dark:group-hover:bg-slate-200 dark:group-hover:text-slate-900"
   }
 };
 
@@ -44,8 +50,24 @@ const HOVER_THEME = {
     cardBorder: "hover:border-purple-400 dark:hover:border-purple-500",
     badgeText: "text-purple-600 dark:text-purple-400",
     titleHover: "group-hover:text-purple-600 dark:group-hover:text-purple-400"
+  },
+  rose: {
+    cardBorder: "hover:border-rose-400 dark:hover:border-rose-500",
+    badgeText: "text-rose-600 dark:text-rose-400",
+    titleHover: "group-hover:text-rose-600 dark:group-hover:text-rose-400"
+  },
+  teal: {
+    cardBorder: "hover:border-teal-400 dark:hover:border-teal-500",
+    badgeText: "text-teal-600 dark:text-teal-400",
+    titleHover: "group-hover:text-teal-600 dark:group-hover:text-teal-400"
   }
 };
+
+const GITHUB_SVG = `
+  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+  </svg>
+`;
 
 const INSTAGRAM_SVG = `
   <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
@@ -84,7 +106,9 @@ function renderOfficialLinks(lang) {
     const t = LINK_THEME[item.theme] || LINK_THEME.kosen;
     const iconHtml = item.iconType === "instagram"
       ? `<div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center text-white shrink-0 shadow-sm">${INSTAGRAM_SVG}</div>`
-      : `<div class="w-12 h-12 rounded-xl bg-white p-1 flex items-center justify-center border border-slate-200 dark:border-slate-700 shrink-0 overflow-hidden"><img src="${item.image}" alt="${item.imageAlt}" class="w-full h-full object-contain"></div>`;
+      : item.iconType === "github"
+        ? `<div class="w-12 h-12 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-700 flex items-center justify-center text-white shrink-0 shadow-sm">${GITHUB_SVG}</div>`
+        : `<div class="w-12 h-12 rounded-xl bg-white p-1 flex items-center justify-center border border-slate-200 dark:border-slate-700 shrink-0 overflow-hidden"><img src="${item.image}" alt="${item.imageAlt}" class="w-full h-full object-contain"></div>`;
 
     return `
       <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 ${t.border} transition-all shadow-sm group">
@@ -130,7 +154,7 @@ function renderActivities(lang) {
     const innerGrid = `
       <div class="grid grid-cols-1 md:grid-cols-12">
         <div class="${imgWrapClass}">
-          <img src="${act.image}" alt="${act.imageAlt[lang]}" class="${imgClass}">
+          <img src="${act.image}" alt="${act.imageAlt[lang]}" loading="lazy" class="${imgClass}">
         </div>
         <div class="md:col-span-7 p-6 flex flex-col justify-center">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -161,10 +185,13 @@ function renderActivities(lang) {
   }).join("");
 }
 
-function setLang(lang) {
-  currentLang = lang;
-  document.documentElement.lang = lang;
-  const ui = PROFILE_DATA.ui[lang];
+function setLang(lang, persist = true) {
+  currentLang = lang === "en" ? "en" : "ja";
+  if (persist) {
+    try { localStorage.setItem("lang", currentLang); } catch (e) {}
+  }
+  document.documentElement.lang = currentLang;
+  const ui = PROFILE_DATA.ui[currentLang];
   document.title = ui.pageTitle;
   document.getElementById("sec-contact-label").textContent = ui.secContactLabel;
   document.getElementById("sec-contact-sub").textContent = ui.secContactSub;
@@ -172,26 +199,32 @@ function setLang(lang) {
   document.getElementById("sec-links-sub").textContent = ui.secLinksSub;
   document.getElementById("sec-act-label").textContent = ui.secActLabel;
   document.getElementById("sec-act-sub").textContent = ui.secActSub;
-  document.getElementById("footer-text").textContent = ui.footer;
+  const year = Math.max(2026, new Date().getFullYear());
+  document.getElementById("footer-text").textContent = ui.footer.replace("2026", String(year));
 
-  renderHero(lang);
-  renderContacts(lang);
-  renderOfficialLinks(lang);
-  renderActivities(lang);
+  renderHero(currentLang);
+  renderContacts(currentLang);
+  renderOfficialLinks(currentLang);
+  renderActivities(currentLang);
 
   const btnJa = document.getElementById("btn-ja");
   const btnEn = document.getElementById("btn-en");
-  if (lang === "ja") {
+  if (currentLang === "ja") {
     btnJa.className = "px-3 py-1 rounded-full text-xs font-semibold transition-colors bg-kosen-600 text-white";
     btnEn.className = "px-3 py-1 rounded-full text-xs font-semibold transition-colors text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
+    btnJa.setAttribute("aria-pressed", "true");
+    btnEn.setAttribute("aria-pressed", "false");
   } else {
     btnEn.className = "px-3 py-1 rounded-full text-xs font-semibold transition-colors bg-kosen-600 text-white";
     btnJa.className = "px-3 py-1 rounded-full text-xs font-semibold transition-colors text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
+    btnEn.setAttribute("aria-pressed", "true");
+    btnJa.setAttribute("aria-pressed", "false");
   }
 }
 
 function toggleTheme() {
-  document.documentElement.classList.toggle("dark");
+  const isDark = document.documentElement.classList.toggle("dark");
+  try { localStorage.setItem("theme", isDark ? "dark" : "light"); } catch (e) {}
 }
 
 function copyEmail(type) {
@@ -226,7 +259,12 @@ function showToast(msg) {
   }, 2500);
 }
 
-// 初期描画
+// 初期描画（保存された言語設定があれば復元）
 document.addEventListener("DOMContentLoaded", () => {
-  setLang("ja");
+  let initialLang = "ja";
+  try {
+    const saved = localStorage.getItem("lang");
+    if (saved === "ja" || saved === "en") initialLang = saved;
+  } catch (e) {}
+  setLang(initialLang, false);
 });

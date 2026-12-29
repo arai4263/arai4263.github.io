@@ -98,9 +98,12 @@ const ACTIVITIES_DATA = [
   {
     id: "gcon2026",
     theme: "rose",
+    hoverTheme: "rose",
     image: "images/gcon.jpg",
     imageAlt: { ja: "高専GCON2026 公開授業", en: "KOSEN GCON2026 Open Class" },
     imageFit: "cover",
+    linkUrl: "https://arai4263.github.io/ishizumi_app/",
+    linkBadge: { ja: "Webアプリを試す ↗", en: "Try Web App ↗" },
     date: { ja: "令和8年10月4日", en: "Oct 4, 2026" },
     category: { ja: "高専GCON2026・公開授業", en: "KOSEN GCON2026 · Open Class" },
     title: {
@@ -132,10 +135,13 @@ const ACTIVITIES_DATA = [
   {
     id: "dormfes2026",
     theme: "teal",
+    hoverTheme: "teal",
     image: "images/mirai_draw.jpg",
     imageAlt: { ja: "青峰寮祭 抽選会システム", en: "Seihoryo Dormitory Festival Lottery Systems" },
     imageBg: "bg-slate-50 dark:bg-slate-800",
     imageFit: "cover",
+    linkUrl: "https://github.com/arai4263/lottery-web",
+    linkBadge: { ja: "GitHub ↗", en: "GitHub ↗" },
     date: { ja: "令和8年12月16日", en: "Dec 16, 2026" },
     category: { ja: "寮祭システム開発・運用", en: "Dorm Festival Systems & Web App Dev" },
     title: {
