@@ -64,12 +64,12 @@ const PROFILE_DATA = {
       url: "https://github.com/arai4263"
     },
     linkedin: {
-      handle: "",
-      url: ""
+      handle: { ja: "新井 隆永", en: "Takahisa ARAI" },
+      url: "https://jp.linkedin.com/in/%E9%9A%86%E6%B0%B8-%E6%96%B0%E4%BA%95-41117a451"
     },
     line: {
       handle: { ja: "友だち追加", en: "Add Friend" },
-      url: ""
+      url: "https://line.me/ti/p/-QYu5c_f1E"
     },
     schoolEmail: {
       label: { ja: "学校メール", en: "School Email" },
